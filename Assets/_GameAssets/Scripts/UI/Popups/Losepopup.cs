@@ -1,0 +1,34 @@
+using MaskTransitions;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+public class Losepopup : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] private TimerUI _timerUI;
+
+    [SerializeField] private Button _TryAgainButton;
+
+    [SerializeField] private Button _mainMenuButton;
+
+    [SerializeField] private TMP_Text _timerText;
+
+    private void OnEnable()
+    {
+        _timerText.text = _timerUI.GetFinalTime();
+        _TryAgainButton.onClick.AddListener(OnTryAgainMButtonClicked );
+
+        _mainMenuButton.onClick.AddListener(() =>
+        {
+            TransitionManager.Instance.LoadLevel(Const.SceneNames.MENU_SCENE);
+        }); 
+
+    }
+
+    private void OnTryAgainMButtonClicked()
+    {
+        TransitionManager.Instance.LoadLevel(Const.SceneNames.GAME_SCENE);
+    }
+}
